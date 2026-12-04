@@ -25,6 +25,7 @@ a{color:#7ddba8}
 </div>
 <div id="out"></div>
 <script>
+  const API = "https://YOUR-BACKEND.onrender.com";
 const msg = document.getElementById('msg'), out = document.getElementById('out');
 document.getElementById('go').onclick = async () => {
   const file = document.getElementById('f').files[0];
@@ -33,7 +34,10 @@ document.getElementById('go').onclick = async () => {
   out.innerHTML = '';
   const fd = new FormData(); fd.append('file', file);
   try {
-    const r = await fetch('/plus/analyze', { method: 'POST', body: fd });
+    const r = await fetch(API + '/plus/analyze', {
+    method: 'POST',
+    body: fd
+});
     const d = await r.json();
     if (!r.ok) { msg.textContent = 'Error: ' + (d.detail || 'something went wrong'); return; }
     msg.textContent = 'Done.';
